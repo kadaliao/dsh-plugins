@@ -80,9 +80,12 @@ export DSH_HOME=$(mktemp -d)
 每个插件的 `client.js` 里都有同一段代码，夹在 `// >>> kadaliao-dsh-updates` 和
 `// <<< kadaliao-dsh-updates` 之间。`apply(ctx)` 调用一次
 `const updates = kadaliaoUpdates(ctx, { React, name, reopen })`，并在注册自己视图的地方包一层：
-`updates.opens(withT(Panel))`（Prompt EN 包的是生词本标签页）。每个插件只查自己，而且只在这个视图打开时查：
-问一次 Harness 的插件管理（`listVersions`），一分钟内再打开不重复问，没有任何定时器。有新版本时视图顶部出现
-一条提示，「更新」调用 `updateBundle`。
+`updates.opens(withT(Panel))`（Prompt EN 包的是生词本标签页），再在注册侧边栏图标的地方包一层：
+`updates.marks(Glyph)`（Prompt EN 包的是右侧栏新标签页里生词本那一项的图标，`{ pill: true }`）。每个插件只查自己：
+加载时（Harness 启动、窗口刷新）问一次 Harness 的插件管理（`listVersions`），打开视图时再问一次，一分钟内不重复问，
+没有任何定时器。有新版本时侧边栏那一行右边出现「更新」（侧边栏收起时是图标上的小圆点；更新中、更新失败、待重启
+也显示在这里），视图顶部出现一条提示，「更新」调用 `updateBundle`。`client.js` 没用 `updates.marks(` 时
+`test/updates.test.mjs` 会失败。
 
 同一次调用还给插件一个 `updates.About`：插件的版本号，加一个打开插件仓库的 GitHub 图标
 （`https://github.com/kadaliao/<包名>`，传 `repo` 可以改）。**每个插件都要把它放进自己的视图里**，放在标题旁边，

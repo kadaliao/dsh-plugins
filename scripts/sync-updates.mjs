@@ -9,7 +9,8 @@
 //
 // A client.js without the block gets it once, right before the module's `return {` and with a call after
 // the `ctx.locale.register(...)` line of `apply(ctx)`; check that diff by eye, then wrap the plugin's own
-// view in `updates.opens(...)` where it is registered (the bar shows, and the check runs, only there).
+// view in `updates.opens(...)` where it is registered (the bar shows there) and its sidebar glyph in
+// `updates.marks(...)` (the entry's 「更新」 mark).
 // Later runs replace only what lies between the markers.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

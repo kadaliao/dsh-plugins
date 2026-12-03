@@ -85,10 +85,14 @@ It has no model credentials, so only UI that needs no model can be checked there
 Every plugin's `client.js` carries the same block between `// >>> kadaliao-dsh-updates` and
 `// <<< kadaliao-dsh-updates`. `apply(ctx)` calls it once,
 `const updates = kadaliaoUpdates(ctx, { React, name, reopen })`, and wraps the plugin's own view where it
-registers it: `updates.opens(withT(Panel))` (Prompt EN wraps its vocabulary tab). Each plugin checks only
-itself, and only when that view mounts: Harness's plugin manager (`listVersions`) is asked once, again
-only after a minute, and nothing runs on a timer. A newer version shows as a bar across the top of the
-view, and **Update** runs `updateBundle`.
+registers it: `updates.opens(withT(Panel))` (Prompt EN wraps its vocabulary tab), and its sidebar glyph
+where it registers that: `updates.marks(Glyph)` (Prompt EN marks its entry on the right sidebar's new tab
+page, with `{ pill: true }`). Each plugin checks only itself: Harness's plugin manager (`listVersions`) is
+asked once when the plugin loads (Harness starting, the window reloading) and again when its view mounts,
+never twice within a minute, and nothing runs on a timer. A newer version shows as **Update** at the end of
+the plugin's sidebar row (a dot on its icon while the sidebar is folded; Updating, Failed and Restart show
+there too) and as a bar across the top of the view, and **Update** runs `updateBundle`.
+`test/updates.test.mjs` fails while `client.js` does not use `updates.marks(`.
 
 The same call also gives the plugin `updates.About`: its version and a GitHub mark that opens its repository
 (`https://github.com/kadaliao/<package>`; `repo` overrides it). **Every plugin shows it in its own view**,

@@ -198,17 +198,18 @@ const newer = {
   '@kadaliao/dsh-images': { status: 'listed', installed: '0.5.6', registry: null, attempts: [], omitted: 0, versions: [version('0.5.7')] },
 };
 
-test('nothing is asked until the view opens, and then only about this plugin', async () => {
+test('each plugin asks once about itself when it loads, and opening its view within a minute reuses that', async () => {
   const remote = fakeRemote({ bundles: installedSet, versions: newer, update: () => ({ ok: true, value: {} }) });
   const bots = start('@kadaliao/dsh-bots', remote);
-  start('@kadaliao/dsh-images', remote);
   assert.deepEqual(bots.seen.access, ['pluginManager/updateBundle']);
   await settle();
-  assert.deepEqual(remote.calls, [], 'loading a plugin asks nothing');
-  assert.equal(bots.bar(), null);
+  assert.deepEqual(remote.asked(), ['@kadaliao/dsh-bots'], 'loading Bots asks about Bots only');
+  start('@kadaliao/dsh-images', remote);
+  await settle();
+  assert.deepEqual(remote.asked(), ['@kadaliao/dsh-bots', '@kadaliao/dsh-images'], 'and Images about Images');
   bots.open();
   await settle();
-  assert.deepEqual(remote.asked(), ['@kadaliao/dsh-bots'], 'Images is not asked about from the Bots view');
+  assert.equal(remote.asked().length, 2, 'the answer from loading stands');
   const bar = bots.bar();
   assert.match(textOf(bar), /bots中 有新版本 0\.18\.0/);
   assert.match(textOf(bar), /0\.17\.2 → 0\.18\.0 · 2026-11-25 发布/);
@@ -251,14 +252,67 @@ test('opening again within a minute reuses the answer; after that it asks again'
   assert.equal(remote.asked().length, 2);
 });
 
-test('no timers: hours pass without a single question', async (t) => {
+test('no timers: after the question on loading, hours pass without another', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] });
   const remote = fakeRemote({ bundles: installedSet, versions: newer, update: () => ({}) });
   start('@kadaliao/dsh-bots', remote);
+  await settle();
+  const asked = remote.calls.length;
+  assert.deepEqual(remote.asked(), ['@kadaliao/dsh-bots']);
   clock.at += 7 * HOUR;
   t.mock.timers.tick(7 * HOUR);
   await settle();
-  assert.deepEqual(remote.calls, []);
+  assert.equal(remote.calls.length, asked);
+});
+
+const Glyph = ({ size }) => ({ type: 'glyph', props: { size }, children: [] });
+const pillOf = (node) => find(node, (n) => n.props?.['data-kadaliao-update-pill'] !== undefined)[0] ?? null;
+const dotOf = (node) => find(node, (n) => n.props?.['data-kadaliao-update-dot'] !== undefined)[0] ?? null;
+
+test('the sidebar entry says 更新 beside its glyph while an offer stands, and a dot on the folded rail', async () => {
+  const remote = fakeRemote({ bundles: [bundle('@kadaliao/dsh-bots', '0.17.2')], versions: newer, update: () => ({}) });
+  const p = start('@kadaliao/dsh-bots', remote);
+  const Marked = p.api.marks(Glyph);
+  assert.deepEqual(Marked({ size: 16 }), { type: 'glyph', props: { size: 16 }, children: [] }, 'nothing known yet: the bare glyph');
+  await settle();
+  const wide = Marked({ size: 16, active: false });
+  assert.equal(find(wide, (n) => n.type === 'glyph')[0].props.size, 16, 'the glyph keeps its size');
+  assert.equal(textOf(pillOf(wide)), '更新', 'known before the view was ever opened');
+  assert.equal(pillOf(wide).props['data-kadaliao-update-pill'], '@kadaliao/dsh-bots');
+  assert.equal(dotOf(wide), null);
+  const rail = Marked({ size: 18 });
+  assert.equal(pillOf(rail), null);
+  assert.equal(dotOf(rail).props.title, '更新');
+  assert.equal(textOf(pillOf(p.api.marks(Glyph, { pill: true })({ size: 26 }))), '更新', 'a pill whatever the size when asked for');
+  assert.equal(p.api.marks(null), null);
+  // Later hides the mark with the bar; the next day it is back.
+  action(p.bar(), 'later').props.onClick();
+  assert.equal(pillOf(Marked({ size: 16 })), null);
+  clock.at += 25 * HOUR;
+  assert.equal(textOf(pillOf(Marked({ size: 16 }))), '更新');
+});
+
+test('the sidebar mark follows an update: running, failed, a restart owed, and nothing once done', async () => {
+  let resolve;
+  const remote = fakeRemote({ bundles: [bundle('@kadaliao/dsh-images', '0.5.6')], versions: newer, update: () => new Promise((r) => { resolve = r; }) });
+  const p = start('@kadaliao/dsh-images', remote, { resolve: (text) => text.en });
+  const Marked = p.api.marks(Glyph);
+  await settle();
+  assert.equal(textOf(pillOf(Marked({ size: 16 }))), 'Update', 'in the language Harness shows');
+  let running = p.api.update();
+  await settle();
+  assert.equal(textOf(pillOf(Marked({ size: 16 }))), 'Updating');
+  resolve({ ok: true, value: { step: 'install', result: { application: 'failed', error: { diagnostic: 'ERR_PNPM_FETCH_404' } }, restore: { application: 'applied' } } });
+  await running;
+  assert.equal(textOf(pillOf(Marked({ size: 16 }))), 'Failed');
+  assert.equal(Marked({ size: 16 }).props['data-kadaliao-update-mark'], 'failed');
+  running = p.api.update();
+  await settle();
+  resolve({ ok: true, value: { step: 'install', result: { application: 'restart-required' } } });
+  await running;
+  assert.equal(textOf(pillOf(Marked({ size: 16 }))), 'Restart');
+  p.api.handoff.phases['@kadaliao/dsh-images'].restart = false;
+  assert.equal(pillOf(Marked({ size: 16 })), null, 'done without a restart: no mark');
 });
 
 test('the offer is the newest installable version that has been public for ten minutes', () => {
@@ -570,4 +624,5 @@ test('this plugin passes its own version, equal to package.json, and shows About
   assert.equal(literal, pkg.version, 'the version client.js gives is the one in package.json: bump both');
   const outside = text.slice(0, text.indexOf(BEGIN)) + text.slice(text.indexOf(END));
   assert.match(outside, /\.About\b/, 'the plugin puts About in its view');
+  assert.match(outside, /updates\.marks\(/, 'the plugin wraps its sidebar glyph in updates.marks, so the entry says 「更新」');
 });
