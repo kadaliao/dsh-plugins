@@ -33,6 +33,12 @@
           "en": "Diagrams & explainers",
           "zh": "图解与讲解"
         }
+      },
+      "finance": {
+        "title": {
+          "en": "Finance & markets",
+          "zh": "金融与市场"
+        }
       }
     },
     "labels": {
@@ -931,6 +937,56 @@
         {
           "version": "0.1.0",
           "publishTimestamp": 1795017387,
+          "source": {
+            "type": "npm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@kadaliao/dsh-finance",
+      "title": {
+        "en": "Finance",
+        "zh": "金融"
+      },
+      "description": {
+        "en": "开源版 Claude for Financial Services：Anthropic 开源的 48 个金融技能、10 个智能体工作流和 19 个斜杠命令（可比公司、DCF、LBO、三表模型、财报点评、首次覆盖、投行材料、投委会备忘录、基金运营、KYC），加上中国市场技能，接入 A 股、港股、美股的行情、K 线、估值分位、三大报表、公告原文（巨潮、披露易、SEC，按页读、可搜索）、板块和南北向资金、中国宏观数据，以及你自己的长桥证券账户（只读，浏览器登录）。「金融」面板看自选和持仓，工作流一键开工。",
+        "zh": "开源版 Claude for Financial Services：Anthropic 开源的 48 个金融技能、10 个智能体工作流和 19 个斜杠命令（可比公司、DCF、LBO、三表模型、财报点评、首次覆盖、投行材料、投委会备忘录、基金运营、KYC），加上中国市场技能，接入 A 股、港股、美股的行情、K 线、估值分位、三大报表、公告原文（巨潮、披露易、SEC，按页读、可搜索）、板块和南北向资金、中国宏观数据，以及你自己的长桥证券账户（只读，浏览器登录）。「金融」面板看自选和持仓，工作流一键开工。"
+      },
+      "icon": "https://raw.githubusercontent.com/kadaliao/dsh-finance/main/icon.svg",
+      "author": "kadaliao",
+      "homepage": "https://github.com/kadaliao/dsh-finance",
+      "repository": {
+        "url": "https://github.com/kadaliao/dsh-finance"
+      },
+      "metadata": {
+        "category": "finance",
+        "keywords": [
+          "finance",
+          "stocks",
+          "a-shares",
+          "hong kong",
+          "longbridge",
+          "dcf",
+          "comps",
+          "equity research",
+          "investment banking",
+          "private equity",
+          "filings",
+          "skills",
+          "claude for financial services"
+        ],
+        "labels": [
+          "tool",
+          "skill",
+          "bilingual"
+        ],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796433497,
           "source": {
             "type": "npm"
           }
