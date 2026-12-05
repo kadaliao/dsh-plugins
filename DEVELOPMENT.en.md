@@ -89,8 +89,10 @@ Every plugin's `client.js` carries the same block between `// >>> kadaliao-dsh-u
 registers it: `updates.opens(withT(Panel))` (Prompt EN wraps its vocabulary tab), and its sidebar glyph
 where it registers that: `updates.marks(Glyph)` (Prompt EN marks its entry on the right sidebar's new tab
 page, with `{ pill: true }`). Each plugin checks only itself: Harness's plugin manager (`listVersions`) is
-asked once when the plugin loads (Harness starting, the window reloading) and again when its view mounts,
-never twice within a minute, and nothing runs on a timer. A newer version shows as **Update** at the end of
+asked once when the plugin loads (Harness starting, the window reloading), again when its view mounts,
+and when the window comes back to the front (focus, or the tab shown again) an hour or more after the last
+question, so a page left open for days still hears of a new version; never twice within a minute, and
+nothing runs on a timer. A newer version shows as **Update** at the end of
 the plugin's sidebar row (a dot on its icon while the sidebar is folded; Updating, Failed and Restart show
 there too) and as a bar across the top of the view, and **Update** runs `updateBundle`.
 `test/updates.test.mjs` fails while `client.js` does not use `updates.marks(`.
