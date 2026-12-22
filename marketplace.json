@@ -251,6 +251,13 @@
       },
       "versions": [
         {
+          "version": "0.31.0",
+          "publishTimestamp": 1797918671,
+          "source": {
+            "type": "npm"
+          }
+        },
+        {
           "version": "0.30.1",
           "publishTimestamp": 1797913362,
           "source": {
@@ -1187,6 +1194,13 @@
         "sortKeys": {}
       },
       "versions": [
+        {
+          "version": "0.2.4",
+          "publishTimestamp": 1797918659,
+          "source": {
+            "type": "npm"
+          }
+        },
         {
           "version": "0.2.3",
           "publishTimestamp": 1797570933,
