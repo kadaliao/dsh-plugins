@@ -251,6 +251,34 @@
       },
       "versions": [
         {
+          "version": "0.32.2",
+          "publishTimestamp": 1797993640,
+          "source": {
+            "type": "npm"
+          }
+        },
+        {
+          "version": "0.32.1",
+          "publishTimestamp": 1797957461,
+          "source": {
+            "type": "npm"
+          }
+        },
+        {
+          "version": "0.32.0",
+          "publishTimestamp": 1797941948,
+          "source": {
+            "type": "npm"
+          }
+        },
+        {
+          "version": "0.31.1",
+          "publishTimestamp": 1797932556,
+          "source": {
+            "type": "npm"
+          }
+        },
+        {
           "version": "0.31.0",
           "publishTimestamp": 1797918671,
           "source": {
