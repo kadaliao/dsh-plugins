@@ -258,6 +258,48 @@
       },
       "versions": [
         {
+          "version": "0.39.0",
+          "publishTimestamp": 1798296659,
+          "source": {
+            "type": "npm"
+          }
+        },
+        {
+          "version": "0.38.0",
+          "publishTimestamp": 1798292162,
+          "source": {
+            "type": "npm"
+          }
+        },
+        {
+          "version": "0.37.1",
+          "publishTimestamp": 1798262147,
+          "source": {
+            "type": "npm"
+          }
+        },
+        {
+          "version": "0.37.0",
+          "publishTimestamp": 1798213555,
+          "source": {
+            "type": "npm"
+          }
+        },
+        {
+          "version": "0.36.0",
+          "publishTimestamp": 1798206488,
+          "source": {
+            "type": "npm"
+          }
+        },
+        {
+          "version": "0.35.0",
+          "publishTimestamp": 1798196041,
+          "source": {
+            "type": "npm"
+          }
+        },
+        {
           "version": "0.34.0",
           "publishTimestamp": 1798187569,
           "source": {
