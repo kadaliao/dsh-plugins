@@ -16,6 +16,7 @@ This repository is the index of the collection. Each plugin has a repository of 
 | Bots | [kadaliao/dsh-bots](https://github.com/kadaliao/dsh-bots) | `@kadaliao/dsh-bots` |
 | Finance | [kadaliao/dsh-finance](https://github.com/kadaliao/dsh-finance) | `@kadaliao/dsh-finance` |
 | Images | [kadaliao/dsh-images](https://github.com/kadaliao/dsh-images) | `@kadaliao/dsh-images` |
+| Local Studio | [kadaliao/dsh-easy-model](https://github.com/kadaliao/dsh-easy-model) | `@kadaliao/dsh-easy-model` |
 | Prompt EN | [kadaliao/dsh-prompt-en](https://github.com/kadaliao/dsh-prompt-en) | `@kadaliao/dsh-prompt-en` |
 
 What stays here:

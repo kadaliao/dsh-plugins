@@ -1419,6 +1419,61 @@
           }
         }
       ]
+    },
+    {
+      "name": "@kadaliao/dsh-easy-model",
+      "title": {
+        "en": "Local Studio",
+        "zh": "本地创作"
+      },
+      "description": {
+        "en": "在自己的 Mac 上画图、改图、做视频：点一下装好引擎和开源模型，之后断网也能用，描述和图片都不离开这台电脑。「本地创作」面板写描述、选画幅，看实时进度和所有作品；做好的图可以接着改，也可以「让它动起来」变成 1 到 5 秒的无声视频。在对话里直接说也行，结果就显示在对话里。模型页按这台 Mac 的芯片、内存和磁盘标出哪些模型推荐、哪些跑不动，并估计用时。画图用 FLUX.2 Klein 和 Z-Image Turbo，视频用 Wan2.2，都是 Apache-2.0。需要 Apple 芯片、macOS 26 和 16 GB 以上内存。中英双语。",
+        "zh": "在自己的 Mac 上画图、改图、做视频：点一下装好引擎和开源模型，之后断网也能用，描述和图片都不离开这台电脑。「本地创作」面板写描述、选画幅，看实时进度和所有作品；做好的图可以接着改，也可以「让它动起来」变成 1 到 5 秒的无声视频。在对话里直接说也行，结果就显示在对话里。模型页按这台 Mac 的芯片、内存和磁盘标出哪些模型推荐、哪些跑不动，并估计用时。画图用 FLUX.2 Klein 和 Z-Image Turbo，视频用 Wan2.2，都是 Apache-2.0。需要 Apple 芯片、macOS 26 和 16 GB 以上内存。中英双语。"
+      },
+      "icon": "https://raw.githubusercontent.com/kadaliao/dsh-easy-model/main/icon.svg",
+      "author": "kadaliao",
+      "homepage": "https://github.com/kadaliao/dsh-easy-model",
+      "repository": {
+        "url": "https://github.com/kadaliao/dsh-easy-model"
+      },
+      "metadata": {
+        "category": "media",
+        "keywords": [
+          "local",
+          "offline",
+          "image generation",
+          "video generation",
+          "image editing",
+          "stable-diffusion.cpp",
+          "flux",
+          "z-image",
+          "wan",
+          "apple silicon",
+          "mac",
+          "tool"
+        ],
+        "labels": [
+          "tool",
+          "bilingual"
+        ],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.2.0",
+          "publishTimestamp": 1798539273,
+          "source": {
+            "type": "npm"
+          }
+        },
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798386419,
+          "source": {
+            "type": "npm"
+          }
+        }
+      ]
     }
   ]
 }

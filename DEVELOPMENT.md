@@ -15,6 +15,7 @@
 | Bots | [kadaliao/dsh-bots](https://github.com/kadaliao/dsh-bots) | `@kadaliao/dsh-bots` |
 | 金融 | [kadaliao/dsh-finance](https://github.com/kadaliao/dsh-finance) | `@kadaliao/dsh-finance` |
 | 图片 | [kadaliao/dsh-images](https://github.com/kadaliao/dsh-images) | `@kadaliao/dsh-images` |
+| 本地创作 | [kadaliao/dsh-easy-model](https://github.com/kadaliao/dsh-easy-model) | `@kadaliao/dsh-easy-model` |
 | Prompt EN | [kadaliao/dsh-prompt-en](https://github.com/kadaliao/dsh-prompt-en) | `@kadaliao/dsh-prompt-en` |
 
 留在本仓库的：
